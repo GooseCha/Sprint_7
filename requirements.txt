@@ -1,0 +1,1 @@
+requests>=2.31.0\npytest>=8.0.0\nallure-pytest>=2.13.0\n
