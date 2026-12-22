@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Sprint_7 — Yandex Scooter API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://qa-scooter.education-services.ru"
+    },
+    {
+      "key": "login",
+      "value": "unique_login"
+    },
+    {
+      "key": "password",
+      "value": "unique_password"
+    },
+    {
+      "key": "firstName",
+      "value": "Test"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create courier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"login\":\"{{login}}\",\"password\":\"{{password}}\",\"firstName\":\"{{firstName}}\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/courier"
+      }
+    },
+    {
+      "name": "Login courier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"login\":\"{{login}}\",\"password\":\"{{password}}\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/courier/login"
+      }
+    },
+    {
+      "name": "Create order — BLACK",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"firstName\":\"Test\",\"lastName\":\"User\",\"address\":\"Moscow, test street 1\",\"metroStation\":4,\"phone\":\"+79990000000\",\"rentTime\":2,\"deliveryDate\":\"2027-01-15\",\"color\":[\"BLACK\"],\"comment\":\"Postman check\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/orders"
+      }
+    },
+    {
+      "name": "Get orders list",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/orders"
+      }
+    }
+  ]
+}
